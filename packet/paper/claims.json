@@ -1,0 +1,124 @@
+{
+  "title": "Sharp neighborhood coloring bounds for outerplanar graphs",
+  "quantification": "All graphs are finite, simple and undirected. Every vertex receives a color, and adjacent vertices may have the same color. A value is the least palette size sufficient for every graph of the specified family.",
+  "claims": [
+    {
+      "label": "(e)",
+      "mode": "open CF",
+      "family": "outerplanar without isolated vertices",
+      "value": 3,
+      "upper": "Interval expression over S and T",
+      "lower": "FLRS v2 Theorem 1.2(a); triangle"
+    },
+    {
+      "label": "(f)",
+      "mode": "open UM",
+      "family": "outerplanar without isolated vertices and, separately, all graphs of treewidth at most two without isolated vertices",
+      "value": 4,
+      "upper": "Series and parallel expression over partial 2-trees",
+      "lower": "FLRS v2 Proposition 4.2; the outerplanar example also belongs to the larger family"
+    },
+    {
+      "label": "(g)",
+      "mode": "closed UM",
+      "family": "outerplanar including isolated vertices",
+      "value": 3,
+      "upper": "Corollary of the proof of Sedlar–Škrekovski Lemma 4 with Lemma 5; alternative interval proof",
+      "lower": "FLRS v2 Theorem 1.2(d); four-cycle"
+    }
+  ],
+  "witness": "The 11-vertex graph has 16 edges after deleting (1,3) and (7,9) from the labeled 18-edge precursor. The reduced graph admits no three-color open UM coloring among 177,147 assignments. Its comparison with the precursor uses their edge lists. No isomorphism with FLRS Figure 5 is asserted.",
+  "literature": {
+    "as_of": "2026-11-29",
+    "index": "OpenAlex cites:W4300861154",
+    "works": 63,
+    "full_text": 54,
+    "limited": 9,
+    "limited_by_access": {
+      "bibliography/excerpt": 2,
+      "abstract": 7
+    },
+    "FLRS": "arXiv:2202.02570v2 examined; journal text unread"
+  },
+  "literature_assessment": "Within this search we found no earlier general upper bound of three for outerplanar open CF, four for outerplanar open UM, or four for open UM at treewidth at most two. Priority remains undetermined. The closed UM upper bound is a corollary of the width-two step in the proof of Sedlar–Škrekovski Lemma 4 and the extension in Lemma 5 (arXiv:2611.23478v1). The finite table gives another proof.",
+  "lower_bound_attribution": "All lower bounds are known. In the FLRS author manuscript v2, Theorem 1.2(a) gives the open CF lower bound, Proposition 4.2 gives the open UM lower bound, and Theorem 1.2(d) gives the closed UM lower bound. A triangle, the 11-vertex graph of Appendix B, and a four-cycle witness the respective bounds.",
+  "finite_checks": {
+    "open-cf3": {
+      "nodes": 154,
+      "printed_nodes": 22,
+      "representatives": 13,
+      "rows": 507,
+      "operations": {
+        "seed": 2,
+        "series": 153,
+        "triangle": 153
+      },
+      "cases": 308,
+      "inputs_per_case": 6561,
+      "finals": 9,
+      "comparison_relations": 11,
+      "adjacency": {
+        "expanded_graphs": 308,
+        "largest_order": 85,
+        "exterior_inputs": 2020788,
+        "elapsed_seconds": 261.546,
+        "exit": 0
+      }
+    },
+    "open-um4": {
+      "nodes": 22,
+      "printed_nodes": 14,
+      "representatives": 10,
+      "rows": 1487,
+      "operations": {
+        "seed": 2,
+        "parallel": 100,
+        "series": 99
+      },
+      "cases": 201,
+      "inputs_per_case": 1296,
+      "finals": 9,
+      "comparison_relations": 160,
+      "adjacency": {
+        "expanded_graphs": 201,
+        "largest_order": 23,
+        "exterior_inputs": 260496,
+        "elapsed_seconds": 18.075,
+        "exit": 0
+      }
+    },
+    "closed-um3": {
+      "nodes": 272,
+      "printed_nodes": 91,
+      "representatives": 68,
+      "rows": 2345,
+      "operations": {
+        "seed": 2,
+        "series": 4608,
+        "triangle": 4608
+      },
+      "cases": 9218,
+      "inputs_per_case": 441,
+      "finals": 64,
+      "comparison_relations": 232,
+      "adjacency": {
+        "expanded_graphs": 9218,
+        "largest_order": 65,
+        "exterior_inputs": 4065138,
+        "elapsed_seconds": 677.399,
+        "exit": 0
+      }
+    }
+  },
+  "verification": "Two designs and three implementations support the upper bounds. The two implementations using a guessed witnessing color yield identical sets of relations in all three modes (open CF, open UM, closed UM). The graph coverage, replacement lemma and induction from finite tables to arbitrary graphs are proofs on paper.",
+  "lean_scope": "The main graph theorem has statement-level (L1) scope in Lean. Lean 4.35.0 checks the fixed four-color open UM table for (f) and small examples. In Certificate.lean, small_checked and fixed_packet_checked both use native_decide, so native evaluation is trusted. The open CF and closed UM tables are checked outside Lean.",
+  "not_claimed": [
+    "Priority for (e), (f), or the treewidth extension, or a complete literature search.",
+    "A new lower bound, an original closed UM upper bound, or an isomorphism with the FLRS drawing.",
+    "A result for Conjecture 9.1(c), the coloring numbers of planar graphs in general, or a proper-coloring bound.",
+    "A Lean proof of the general graph theorem, a Lean check of the other two mode tables, or three different certificate designs."
+  ],
+  "remaining_obligations": [
+    "Revisit the literature assessment when the missing texts or relevant new works become available."
+  ]
+}

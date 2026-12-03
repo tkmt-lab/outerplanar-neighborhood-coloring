@@ -1,0 +1,71 @@
+name: Reproduce the packet
+on: [push, pull_request, workflow_dispatch]
+
+permissions:
+  contents: read
+
+# The commands of packet/VERIFY.md, run in order in one shell because they
+# share $work. VERIFY.md names the versions for byte comparison: Python 3.12.14
+# (standard library, zlib 1.3.2), pdfTeX 1.40.26 (TeX Live 2025/dev/Debian) and
+# Lean 4.35.0 with its Lake. Debian 13 provides that pdfTeX; its own Python is
+# 3.13, whose gzip.compress writes a different OS byte, so CPython 3.12.14 is
+# installed with uv and put first on PATH.
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    container: debian:13
+    timeout-minutes: 120
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - name: Install tools
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends git ca-certificates curl coreutils diffutils texlive-base texlive-latex-base texlive-latex-recommended texlive-fonts-recommended lmodern
+      - uses: actions/checkout@v4
+      - name: Install CPython 3.12.14
+        run: |
+          curl -LsSf https://astral.sh/uv/0.13.7/install.sh | env UV_INSTALL_DIR=/usr/local/bin UV_NO_MODIFY_PATH=1 sh
+          uv venv --python 3.12.14 --managed-python /opt/py312
+          echo /opt/py312/bin >> "$GITHUB_PATH"
+      - name: Install Lean from packet/checks/lean-toolchain
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/elan" toolchain install "$(cat packet/checks/lean-toolchain)"
+      - name: Versions
+        run: |
+          python3 -c 'import sys, zlib; assert sys.version_info[:3] == (3, 12, 14), sys.version; print(sys.version, zlib.ZLIB_RUNTIME_VERSION)'
+          pdflatex --version | head -n 1
+          elan run "$(cat packet/checks/lean-toolchain)" lean --version
+      - name: Commands from packet/VERIFY.md
+        working-directory: packet
+        shell: bash
+        run: |
+          set -eu
+          python3 -B verify_manifest.py check
+          work=$(mktemp -d)
+          python3 -B rebuild.py "$work/rebuilt"
+          python3 -B "$work/rebuilt/verify_manifest.py" create
+          python3 -B "$work/rebuilt/verify_manifest.py" check
+          cmp paper/paper.pdf "$work/rebuilt/paper/paper.pdf"
+          cmp checks/tables/open-um4/closure.json.gz "$work/rebuilt/checks/tables/open-um4/closure.json.gz"
+          cmp checks/tables/open-um4/closure-dag.txt "$work/rebuilt/checks/tables/open-um4/closure-dag.txt"
+          cmp checks/tables/open-cf3/closure.json.gz "$work/rebuilt/checks/tables/open-cf3/closure.json.gz"
+          cmp checks/tables/open-cf3/closure-dag.txt "$work/rebuilt/checks/tables/open-cf3/closure-dag.txt"
+          cmp checks/tables/closed-um3/closure.json.gz "$work/rebuilt/checks/tables/closed-um3/closure.json.gz"
+          cmp checks/tables/closed-um3/closure-dag.txt "$work/rebuilt/checks/tables/closed-um3/closure-dag.txt"
+          cmp checks/candidate.json "$work/rebuilt/checks/candidate.json"
+          cmp MANIFEST.json "$work/rebuilt/MANIFEST.json"
+          (cd "$work/rebuilt/checks" && sha256sum -c SHA256SUMS)
+          (cd "$work/rebuilt/checks" && python3 -B check_delivery.py tables/open-um4 controls)
+          (cd "$work/rebuilt/checks" && python3 -B verify.py tables/open-um4/closure.json.gz tables/open-um4/closure-dag.txt)
+          (cd "$work/rebuilt/checks" && python3 -B verify.py tables/open-cf3/closure.json.gz tables/open-cf3/closure-dag.txt --mode open-cf --k 3 --grammar outer)
+          (cd "$work/rebuilt/checks" && python3 -B verify.py tables/closed-um3/closure.json.gz tables/closed-um3/closure-dag.txt --mode closed-um --k 3 --grammar outer)
+          (cd "$work/rebuilt/checks" && python3 -B recount.py)
+          cp -R "$work/rebuilt/checks" "$work/lean"
+          (cd "$work/lean" && LEAN_NUM_THREADS=1 lake build)
+      - name: Require a clean checkout
+        run: |
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          test -z "$(git status --porcelain --untracked-files=all)"

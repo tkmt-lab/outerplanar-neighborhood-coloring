@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "Please cite the manuscript."
+type: software
+title: "Sharp neighborhood coloring bounds for outerplanar graphs"
+authors:
+  - family-names: Takimoto
+    given-names: Tatsuhiko
+version: 1.0.0
+# date-released: YYYY-MM-DD
+# doi: assigned on publication
+preferred-citation:
+  type: unpublished
+  title: "Sharp neighborhood coloring bounds for outerplanar graphs"
+  authors:
+    - family-names: Takimoto
+      given-names: Tatsuhiko

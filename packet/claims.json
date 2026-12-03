@@ -1,0 +1,52 @@
+{
+  "scope": {
+    "quantification": "All graphs are finite, simple and undirected. Every vertex receives a color, and adjacent vertices may have the same color. A value is the least palette size sufficient for every graph of the specified family.",
+    "definitions": "Open CF asks for a color occurring once among the neighbors. Open UM asks for the largest neighbor color to occur once. Closed UM tests the neighbors together with the vertex itself.",
+    "verification": "Two certificate designs and three implementations support the upper bounds. Lean 4.35.0 uses `native_decide` for the fixed four-color table for (f) and small examples. The coverage of arbitrary graphs by the constructions and the induction that replaces pieces by representatives are proved on paper. Python checks the other two tables.",
+    "literature": "On 29 November 2026 the OpenAlex list of works citing Fabrici, Lužar, Rindošová and Soták (FLRS) contained 63 works. We screened 54 full texts, seven abstracts and two bibliographic records or excerpts. We consulted the FLRS author manuscript v2. The journal text remained unread. Within this search we found no earlier general upper bounds for (e), (f) or the treewidth extension."
+  },
+  "claims": [
+    {
+      "id": "statementE",
+      "statement": "Three is the least number of colors sufficient for conflict-free coloring of open neighborhoods in every outerplanar graph without isolated vertices.",
+      "qualification": "The lower bound is due to FLRS, Theorem 1.2(a). A triangle witnesses it.",
+      "evidence": [
+        "paper/paper.tex",
+        "checks/tables/open-cf3/closure.json.gz"
+      ]
+    },
+    {
+      "id": "statementFOuter",
+      "statement": "Four is the least number of colors sufficient for unique-maximum coloring of open neighborhoods in every outerplanar graph without isolated vertices.",
+      "qualification": "FLRS Proposition 4.2 gives an outerplanar graph requiring four colors.",
+      "evidence": [
+        "paper/paper.tex",
+        "checks/PROOF.md",
+        "checks/tables/open-um4/closure.json.gz"
+      ]
+    },
+    {
+      "id": "statementFWidthTwo",
+      "statement": "Four is the least number of colors sufficient for unique-maximum coloring of open neighborhoods in every graph of treewidth at most two without isolated vertices.",
+      "qualification": "The outerplanar example of FLRS Proposition 4.2 belongs to this family and gives the same lower bound.",
+      "evidence": [
+        "paper/paper.tex",
+        "checks/PROOF.md",
+        "checks/tables/open-um4/closure.json.gz"
+      ]
+    },
+    {
+      "id": "statementG",
+      "statement": "Three is the least number of colors sufficient for unique-maximum coloring of closed neighborhoods in every outerplanar graph, including graphs with isolated vertices.",
+      "qualification": "The upper bound follows from the proof of Sedlar and Škrekovski's Lemma 4 together with Lemma 5. The paper gives another proof. FLRS Theorem 1.2(d) gives the lower bound.",
+      "evidence": [
+        "paper/paper.tex",
+        "checks/tables/closed-um3/closure.json.gz"
+      ]
+    }
+  ],
+  "not_claimed": [
+    "Conjecture 9.1(c) and the values for planar graphs in general remain outside the scope of the paper.",
+    "We make no claim of priority."
+  ]
+}

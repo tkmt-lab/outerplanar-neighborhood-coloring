@@ -1,0 +1,11 @@
+name = "neighbourhood"
+defaultTargets = ["NeighbourhoodChecks"]
+
+[[lean_lib]]
+name = "NeighbourhoodChecks"
+roots = ["Statements", "Check", "Certificate"]
+needs = ["packet"]
+
+[[input_file]]
+name = "packet"
+path = "candidate.json"

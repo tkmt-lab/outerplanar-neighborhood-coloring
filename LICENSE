@@ -1,0 +1,9 @@
+Copyright 2026 Tatsuhiko Takimoto.
+
+Code (*.py, *.lean and the Lean build files lakefile.toml, lake-manifest.json and lean-toolchain) and the CI workflow: Apache License 2.0 (Apache-2.0.txt).
+
+Article, original text and data (TeX, PDF, Markdown, JSON, TSV, JSONL, TXT, SHA256SUMS and gzip archives of certificates) and CITATION.cff: Creative Commons Attribution 4.0 International (CC-BY-4.0.txt).
+
+Exceptions, as stated in packet/LICENSE: the fonts embedded in packet/paper/paper.pdf (Latin Modern by Bogusław Jackowski and Janusz M. Nowacki) keep the GUST Font License 1.0 (packet/licenses/GUST-FONT-LICENSE.txt). The literature files include identifiers, titles and source metadata from the services listed in those records; third-party material retains its original rights.
+
+Cited third-party publications are not redistributed.

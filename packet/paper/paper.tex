@@ -1,0 +1,431 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,geometry}
+\geometry{margin=1in}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Sharp neighborhood coloring bounds for outerplanar graphs},pdfauthor={Tatsuhiko Takimoto}}
+\input{glyphtounicode}
+\pdfgentounicode=1
+\pdftrailerid{}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\ext}{X}
+\newcommand{\join}{\mathbin{\oplus}}
+\newcommand{\ok}{\operatorname{ok}}
+\title{Sharp neighborhood coloring bounds for outerplanar graphs}
+\author{Tatsuhiko Takimoto}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Three colors suffice to give every open neighborhood of an isolate-free
+outerplanar graph a color occurring exactly once. Requiring its largest
+color to occur exactly once raises the sharp bound to four, even when the
+upper bound is required on all isolate-free graphs of treewidth at most
+two. For closed neighborhoods we give a finite-table proof of the sharp
+outerplanar bound of three, a consequence of the selector construction
+of Sedlar and \v Skrekovski. All three lower bounds were known.
+The upper-bound certificates compare pieces by the colorings they admit
+after outside neighbors have been supplied at their two terminals.
+\end{abstract}
+
+\section{The three parameters}
+Let $G$ be a finite simple undirected graph. Color every vertex by a member
+of $[k]=\{1,\ldots,k\}$, in its usual order. Adjacent vertices may receive
+the same color. The open neighborhood $N(v)$ consists of the neighbors
+of $v$, and the closed neighborhood is $N[v]=N(v)\cup\{v\}$.
+A coloring is conflict-free (CF) on a family of sets if each set contains
+a color occurring exactly once. It is unique-maximum (UM) if the largest
+color occurs exactly once in each set. For example, the multiset
+$\{1,3,3\}$ satisfies CF and fails UM. An empty neighborhood satisfies
+neither requirement.
+
+For each of the open CF, open UM and closed UM conditions, write
+$\chi(\mathcal F)$ with the corresponding subscript for the least $k$
+such that \emph{every} $G\in\mathcal F$ admits such a coloring with at
+most $k$ colors. Write $\mathcal O$ for the graphs admitting a plane embedding with all vertices on the outer face, and
+$\mathcal T_2$ for the graphs of treewidth at most two. A superscript
+$+$ on either family excludes isolated vertices.
+\begin{theorem}\label{main}
+With total colorings allowing equal colors at the ends of an edge,
+\begin{align*}
+\chi_{\rm open\,CF}(\mathcal O^+)&=3, \tag{e}\\
+\chi_{\rm open\,UM}(\mathcal O^+)=\chi_{\rm open\,UM}(\mathcal T_2^+)&=4, \tag{f}\\
+\chi_{\rm closed\,UM}(\mathcal O)&=3. \tag{g}
+\end{align*}
+\end{theorem}
+The labels refer to Conjecture 9.1 of Fabrici, Lu\v zar,
+Rindo\v sov\'a and Sot\'ak (FLRS) \cite[pp.~16--17]{FLRS}.
+Their Theorem 1.2(a,c,d) records the respective intervals $[3,4]$,
+$[4,5]$ and $[3,5]$. Their Theorem 7.1 gives the five-color open UM
+upper bound with the additional requirement of properness.
+The proof of Lemma~4 of Sedlar and \v Skrekovski \cite{SS} already
+implies the closed three-color bound, as explained in Section~\ref{bounds}.
+
+Our literature comparison as of 29 November 2026 covers 63 works
+in the OpenAlex list citing FLRS (work W4300861154). Full texts were
+searched for 54, with relevant passages examined, and evidence for
+9 was limited to abstracts (7) or bibliographic records and excerpts (2).
+Within this scope we found no earlier general upper bound of three
+in (e), of four for outerplanar graphs in (f), or of four for the
+treewidth-two extension in (f). Priority remains undetermined.
+The theorem and conjecture numbers in this article refer to the FLRS
+author manuscript v2. The journal pages have not been examined.
+Conjecture 9.1(c) and the values for the family of all planar graphs
+are outside the scope of Theorem~\ref{main}.
+
+\section{Boundary data and graph operations}\label{rows}
+A piece has two distinct ordered terminals $(u,v)$ and every component
+meets a terminal. Its type is $(e,\ell)$, where $e$ records the presence
+of the edge $uv$ and $\ell$ records a path from $u$ to $v$. Thus a
+piece with $\ell=1$ is connected. We start with the two pieces on
+$u,v$ alone, with $e=0,1$. Subpieces always have disjoint interiors.
+
+For a multiset of colors let its \emph{signal} summarize what a vertex
+needs to know to test its neighborhood. For CF the signal is a vector
+of $k$ multiplicities capped at two. Its sum $\join$ is coordinatewise
+addition capped at two. Encode it, if desired, by the integer whose
+$c-1$st ternary digit is the count of $c$, counting positions from zero.
+For UM the empty signal is zero. A nonempty multiset with maximum $m$
+of multiplicity $r$ has signal $2(m-1)+\min(2,r)$. To add two nonzero
+signals, keep the one with higher maximum or return $2m$ if the maxima
+agree. In both models zero is neutral and the sum represents multiset
+union with multiplicities. In particular it is associative and commutative.
+Write $h(c)$ for the signal of the singleton $c$ and $e h(c)$ for
+$h(c)$ if $e=1$, zero otherwise.
+
+Define $\ok(c,x)$ by testing the signal $x$ for a digit equal to one
+(CF) or for oddness (UM). In the closed mode first replace $x$ by
+$x\join h(c)$. Thus a vertex's own color enters exactly once, when its
+condition is tested.
+
+A row $(a,b,x,y)$ is \emph{attainable} if a coloring with terminal
+colors $(a,b)$ satisfies every internal vertex and the respective
+signals from internal neighbors of $u,v$ are $x,y$. Both signals
+must come from the same coloring. Internal vertices count all their
+neighbors, including terminals. The terminal edge is held separately.
+The acceptance set $\ext(P)$ of a piece consists of inputs $(a,b,s,t)$
+for which some attainable row with these colors satisfies
+\[
+ \ok(a,x\join s\join e h(b))\quad\text{and}\quad
+ \ok(b,y\join t\join e h(a)).
+\]
+Here $s,t$ range independently over the whole signal space. An actual
+outside coloring supplies one such pair. A seed has precisely the rows
+$(a,b,0,0)$ for $a,b\in[k]$.
+
+\paragraph{Parallel composition $P$.}
+Identify corresponding terminals of two pieces. Take the union of edge
+sets, so the type is $(e_L\lor e_R,\ell_L\lor\ell_R)$. With terminal
+colors fixed, add the corresponding internal signals in any left and
+right rows. In particular a shared terminal edge contributes once,
+even when present in both children.
+
+\paragraph{Series composition $S$.}
+The terminals of the two children are $(u,w)$ and $(w,v)$.
+For rows $(a,c,x,y)$ and $(c,b,z,t)$ retain the pair precisely when
+\[
+ \ok(c,y\join z\join e_L h(a)\join e_R h(b)).
+\]
+Emit $(a,b,x\join e_L h(c),t\join e_R h(c))$.
+The result has type $(0,\ell_L\land\ell_R)$. Forbid the operation when
+both link bits vanish, since exactly then the component of $w$ meets
+neither remaining terminal.
+
+\paragraph{Interval composition $T$.}
+Apply the same legal series operation and insert the edge $uv$.
+The rows stay the same and the type becomes $(1,1)$.
+In each of these operations, compatible child colorings glue to a
+coloring of the union: only $w$ becomes internal in $S$ and $T$,
+and it has just passed the displayed test. Conversely any parent
+coloring restricts to child colorings with the required matching
+colors, and its signals split over disjoint internal neighbor sets.
+This proves the row formulae in both directions. For example, in the
+series of two real-edge seeds the middle vertex in open UM passes
+exactly when $a\ne b$; its color $c$ is then the singleton signal at
+both ends. Adding $uv$ changes only the eventual terminal tests.
+
+\section{From certificates to whole graphs}
+\begin{lemma}[Replacement]\label{replace}
+For pieces $R,B$ of equal type, if $\ext(R)\subseteq\ext(B)$, every
+successful use of $R$ in a context glued at its terminals extends to a
+successful use of $B$ with the same exterior and terminal colors.
+The inclusion holds also for the acceptance sets of a parent operation
+with one child so replaced.
+\end{lemma}
+\begin{proof}
+Fix a successful coloring before replacement. For each terminal collect
+the colors of its external neighbors. If an edge between terminals belongs
+to $R$, assign it to $R$ even when the context supplies it too; otherwise
+count a context edge in the exterior. This convention remains valid for
+$B$ because the edge bit agrees. Outside neighbors common to both
+terminals already have fixed colors. The resulting inputs belong to
+$\ext(R)$, hence to $\ext(B)$. The witnessing coloring of $B$ satisfies
+its interior and both terminals simultaneously. All other exterior
+vertices have retained the colors on all their neighbors.
+
+For an unfinished parent, fix one accepted input to the parent and a
+coloring witnessing it. Include its hypothetical external signals at any
+parent terminals belonging to the child being replaced. The same argument
+then completes those terminals and leaves the conditions at the other
+vertices intact. The link bit ensures legality and preserves parent type.
+The argument uses inclusion of external acceptance sets; the internal
+rows realizing the input may change.
+\end{proof}
+
+\begin{lemma}[Coverage by expressions]\label{grammar}
+Every nontrivial connected graph of treewidth at most two has a
+two-terminal expression over the seeds and $P,S$. Every nontrivial
+connected outerplanar graph has one over the seeds and $S,T$.
+\end{lemma}
+\begin{proof}
+For the first assertion take a real edge $uv$ in the graph. Root a
+width-two tree decomposition at a bag containing $u,v$. Recall that
+each edge lies in a bag and the bags containing any one vertex form a
+subtree. Complete each bag to a clique of support edges.
+At a leaf remove vertices absent from its parent, then discard the
+contained leaf bag. Each removed vertex has at most two remaining
+neighbors and these form a clique: all occurrences still lie in the
+leaf. Continue to the root and remove all except $u,v$. Reverse the
+order, starting with the edge $uv$. Attach each returning vertex to
+both ends of an existing support edge. For two required neighbors take
+their edge, for one take an incident support edge, and for none take
+any support edge. This is always possible since every vertex already
+present is incident to a support edge and the construction retains
+all required edges between vertices already returned. This gives a
+2-tree on the same vertices. Mark only edges belonging to the original
+graph as real.
+
+At a support edge $xy$ take a seed with its real-edge bit. For each
+vertex $w$ attached directly to $xy$, form the series of the expressions
+on $xw,wy$, and compose these branches in parallel with the seed.
+Every later attachment lies below its chosen edge, so distinct branches
+share only the terminals. The only exits from a branch interior are
+through its terminals. A component stranded by a forbidden series
+would therefore be disjoint from the rest of the original connected
+graph. This proves legality and yields exactly the real graph at the
+root, including when $uv$ is a bridge.
+
+For the second assertion choose a cyclic noncrossing order of the
+vertices. To see its existence even at cut vertices, use the outer
+boundary cycle of each two-connected block and the two-vertex order of
+each bridge. Along the block tree insert each new block's other vertices
+in boundary order immediately after its attachment vertex. Its edges
+occupy a single new interval, so no two edges alternate. Complete the
+polygon boundary and triangulate inside its noncrossing chords. Root at
+a boundary side. The third vertex $w$ of its incident triangle splits
+the remaining arc into two intervals, meeting only at $w$. Recurse on
+their two sides, using a seed at a single side. At every other side
+use $T$ when the side is real and $S$ otherwise. No noncrossing edge
+from an interval interior exits through any vertex other than its ends.
+Connectedness again excludes the forbidden series. Completion diagonals
+and missing boundary sides organize the recursion without adding
+neighbors to the original graph. A component on two vertices uses the
+edge seed. The triangles of the completion also give a width-two tree
+decomposition along their dual tree (each vertex's incident triangles
+are consecutive around it). Thus $\mathcal O\subseteq\mathcal T_2$.
+\end{proof}
+
+\begin{lemma}[Finite covers]\label{finite}
+For each line of Table~\ref{tab}, each seed and each legal ordered
+operation on the listed representatives has a representative of the same
+type whose acceptance set is a subset of the result's. Every linked
+representative accepts some $(a,b,0,0)$.
+\end{lemma}
+\begin{proof}[Finite verification]
+Appendix~\ref{data} gives the representative expressions and the full
+test. Evaluate every expression by Section~\ref{rows}. For each operation
+on representatives form the candidate rows and compute its acceptance
+set by looping over terminal colors and external signals. Compare against
+all representatives of the same type. Every candidate contains at least
+one of these acceptance sets. For the final test set both external
+signals to zero and range over the color pair. Table~\ref{tab} records
+the complete enumeration. The row count sums the sizes of the
+representatives' attainable row sets. The last column counts successful
+linked representatives out of all linked representatives.
+\end{proof}
+\begin{table}[ht]
+\centering
+\begin{tabular}{lrrrrr}
+\toprule
+Mode & Representatives & Rows & Cases & Inputs/case & Final\\
+\midrule
+Open CF, $k=3$ & 13 & 507 & 308 & 6,561 & 9/9 \\
+Open UM, $k=4$ & 10 & 1,487 & 201 & 1,296 & 9/9 \\
+Closed UM, $k=3$ & 68 & 2,345 & 9,218 & 441 & 64/64 \\
+\bottomrule
+\end{tabular}
+\caption{Finite covers. A case is a seed or a legal operation on an
+ordered pair. Inputs include all combinations of the two external signals. Open UM uses $P,S$ on partial 2-trees; the other rows use $S,T$ on outerplanar intervals.}
+\label{tab}
+\end{table}
+
+\begin{proof}[Proof of the upper bounds]
+Induct on the height of an expression. A seed is covered by the seed
+test in Lemma~\ref{finite}. At an internal node, choose covering
+representatives for the children. Their types agree with the children's,
+so their ordered operation is legal. By Lemma~\ref{replace} applied to
+one child and then the other, the acceptance set of their composite is
+contained in that of the actual node. The finite test gives a
+representative contained in the former set. Transitivity proves the
+inductive claim. At the root of any component in Lemma~\ref{grammar},
+its representative is linked. A successful empty-exterior input for
+this representative works for the component itself. This supplies a
+coloring of every vertex. The same palette may be reused on each
+component. An isolated vertex has a singleton closed neighborhood
+and accepts any one color. The empty graph has the empty coloring.
+\end{proof}
+
+\section{Sharpness and the closed-neighborhood construction}\label{bounds}
+All three lower bounds occur in the literature. For (e), FLRS
+Theorem~1.2(a) gives the lower bound three. A triangle witnesses it:
+the two neighbors of each vertex must differ, so all three colors are
+needed. For (g), FLRS Theorem~1.2(d) gives the lower bound three.
+For a direct UM witness take $C_4$. In a two-color solution each
+closed triple must contain exactly one high vertex: a triple with none
+would tie at its low maximum. If $h$ vertices are high, counting their
+incidences with closed neighborhoods gives $3h=4$, impossible.
+
+For (f), FLRS Proposition~4.2 and Figure~5 (pp.~8--9) give an
+outerplanar graph requiring four colors. Its membership in
+$\mathcal T_2^+$ gives the same lower bound there. Appendix~\ref{witness}
+gives a separately specified small example and an exhaustive check.
+
+For the upper bound in (g), the outerplanar step in the proof of
+\cite[Lemma~4, p.~3]{SS} supplies a selector $D$ labeled with two
+ranks: every $N[v]$ meets $D$ and the highest rank on that intersection
+occurs once. Raise the two ranks to colors 2 and 3 and give every
+remaining vertex color 1. The same vertex is now uniquely highest on
+the whole closed neighborhood, as in the first part of
+\cite[Lemma~5, pp.~3--4]{SS}. Thus the closed row of Table~\ref{tab}
+gives another proof of this corollary. For an open neighborhood, a
+selected vertex may lose its witness when the vertex itself is removed.
+
+\section{Extent of the computation}
+The table proof uses the attainable signals of concrete pieces. A second
+design guesses a witnessing color at each terminal and records whether
+one occurrence has already been supplied; in UM mode colors above the
+guess are forbidden. Two implementations of this second design produce
+identical sets of boundary relations in each mode (11, 160, 232 in the order
+of Table~\ref{tab}). The three implementations therefore represent two
+designs. In both designs the induction from finite tables to arbitrary
+graphs is a proof on paper.
+
+The Lean specification of the graph theorem is at statement level.
+The checked propositions in Lean 4.35.0 concern the fixed four-color open
+UM table and small examples (a three-vertex path and a duplicated
+terminal edge). In \texttt{Certificate.lean}, \texttt{small\_checked}
+establishes \texttt{small = true} and \texttt{fixed\_packet\_checked}
+establishes \texttt{acceptsText fixedPacket = true}. Both use
+\texttt{native\_decide}, so native evaluation is part of the trusted
+base. For the graph theorem, the correspondence with expressions and the
+replacement argument are proved in Sections~2--3. The CF and closed UM
+tables are checked by finite enumeration outside Lean.
+
+\paragraph{Conclusion.}
+The open UM bound persists when several branches are attached to the
+same support edge. The three-color interval certificates use only the two
+subintervals cut off by a triangle. Their proofs therefore establish (e)
+and (g) on the outerplanar family. The closed equality also follows from
+the selector argument. The sharpness examples in Section~\ref{bounds}
+all concern known lower bounds.
+
+\paragraph{Use of AI.} AI assistance, including OpenAI Codex for manuscript preparation and
+numerical checks, was used in this work. The author takes responsibility
+for the text and its mathematical claims.
+
+\clearpage
+\appendix
+\section{A compact specification of the certificates}\label{data}
+The following straight-line expressions suffice to reproduce
+Lemma~\ref{finite} without searching for representatives. Each list
+begins with nodes 0 and 1, the empty-edge and real-edge seeds. A token
+$S i,j$, $T i,j$ or $P i,j$ constructs the named operation on earlier
+nodes $i,j$ in that order. Tokens in each block are consecutive; the
+number before the vertical bar is the index of the first token on that
+line. Stars mark the representatives. Only their ancestors are retained,
+and indices are local to each block. One may discard all intermediate
+nodes after evaluating the marked ones.
+
+\begin{verbatim}
+for node in construction order:
+    compute type and attainable rows using the seed or child rules
+for U in (two seeds and each legal ordered composite of marked nodes):
+    form X(U) using its type and rows
+    require some marked R of its type with X(R) contained in X(U)
+for each marked R with its terminals linked:
+    require (a,b,0,0) in X(R) for some a,b
+\end{verbatim}
+\paragraph{Open CF, 3 colors.} Here $E0,E1$ denote the two seeds.
+\begin{flushleft}\small\ttfamily
+\mbox{0 | E0*\quad E1*\quad S1,1*\quad T1,1*\quad S3,3*\quad T3,3*}\\
+\mbox{6 | T1,5\quad T5,1\quad T0,6\quad T7,0\quad T1,8\quad T9,1}\\
+\mbox{12 | T11,10\quad T8,12\quad T12,9\quad S0,13*\quad T0,13*\quad S14,0*}\\
+\mbox{18 | T14,0*\quad S17,16*\quad S18,16*\quad T18,16*}\\
+\end{flushleft}
+\paragraph{Open UM, 4 colors.} Here $E0,E1$ denote the two seeds.
+\begin{flushleft}\small\ttfamily
+\mbox{0 | E0*\quad E1*\quad S1,1*\quad P1,2*\quad S1,3\quad S3,1}\\
+\mbox{6 | S3,3\quad S1,5*\quad P4,4*\quad P5,5*\quad P6,6\quad P6,10*}\\
+\mbox{12 | S1,11*\quad S11,1*}\\
+\end{flushleft}
+\paragraph{Closed UM, 3 colors.} Here $E0,E1$ denote the two seeds.
+\begin{flushleft}\small\ttfamily
+\mbox{0 | E0*\quad E1*\quad S1,1*\quad T1,1*\quad S1,2*\quad T1,2*}\\
+\mbox{6 | S1,3*\quad T1,3\quad S2,3*\quad S3,1*\quad T3,1\quad S3,2*}\\
+\mbox{12 | S3,3*\quad T3,3\quad S1,9*\quad S1,12*\quad T1,12*\quad S3,9*}\\
+\mbox{18 | T3,9*\quad S3,10*\quad T3,10\quad S6,9*\quad S6,10*\quad T6,10*}\\
+\mbox{24 | S7,3*\quad T7,3\quad S7,9*\quad T7,9*\quad S7,10*\quad T0,20}\\
+\mbox{30 | S1,18*\quad S16,1*\quad T25,0\quad T1,29\quad T3,29\quad S13,32}\\
+\mbox{36 | S28,32*\quad S29,2\quad S29,3\quad S29,9\quad S29,10\quad S29,28*}\\
+\mbox{42 | S29,32*\quad S32,1\quad T32,1\quad T32,2\quad T1,33\quad S1,37*}\\
+\mbox{48 | S1,38*\quad S1,39*\quad S1,40*\quad S1,42*\quad T3,34\quad S3,43*}\\
+\mbox{54 | S6,43*\quad S7,43*\quad S29,35*\quad S29,43*\quad S29,44*\quad S33,32*}\\
+\mbox{60 | S44,1\quad T44,1\quad S44,3\quad T45,44\quad S0,52*\quad T0,52*}\\
+\mbox{66 | S1,59*\quad S3,59*\quad S29,60*\quad S29,61*\quad S29,62*\quad S46,32*}\\
+\mbox{72 | S63,0*\quad T63,0*\quad S1,65*\quad T1,65*\quad S46,65*\quad S65,65*}\\
+\mbox{78 | S72,65*\quad T72,65*\quad S73,1*\quad T73,1*\quad S73,61*\quad S73,65*}\\
+\mbox{84 | S73,73*\quad S1,75*\quad T1,75*\quad S3,75*\quad S81,1*\quad T81,1*}\\
+\mbox{90 | S81,3*}\\
+\end{flushleft}
+
+\clearpage
+\section{An eleven-vertex witness for open UM}\label{witness}
+In cyclic order $0,\ldots,10$ take the following edges, grouped by
+their smaller endpoint (each entry $u:v_1,\ldots,v_j$ denotes $j$
+edges).
+\begin{center}
+$0:1,5\quad 1:2,5\quad 2:3\quad 3:4,5\quad 4:5$\\
+$5:6,7,9,10\quad 6:7\quad 7:8\quad 8:9\quad 9:10$
+\end{center}
+No two edges alternate in this order. The precursor on the same labeled vertices
+has 18 edges; deleting $(1,3)$ and $(7,9)$ gives these 16 edges. For the reduced
+graph one must test the open-neighborhood condition anew, since deleting
+an edge can change a unique maximum. An exhaustive test proceeds as
+follows, with $A_v$ the neighbor list obtained from these edges.
+\begin{verbatim}
+for c in the Cartesian product of eleven copies of {1,2,3}:
+    keep c if for every v exactly one u in A_v attains
+        the maximum of c[w] over w in A_v
+\end{verbatim}
+This keeps 0 of 177,147 assignments. One four-color solution is
+\[
+(1,1,1,2,1,3,1,1,1,2,4).
+\]
+This edge comparison concerns the displayed
+example and its precursor. The source for the previously known family
+lower bound is FLRS Proposition~4.2; no identification with its drawing
+is needed.
+
+\begin{thebibliography}{9}
+\bibitem{FLRS} I. Fabrici, B. Lu\v zar, S. Rindo\v sov\'a and R. Sot\'ak.
+Proper conflict-free and unique-maximum colorings of planar graphs with
+respect to neighborhoods. \emph{Discrete Applied Mathematics}
+\textbf{324} (2023), 80--92. \href{https://doi.org/10.1016/j.dam.2022.09.011}{doi:10.1016/j.dam.2022.09.011}.
+Numbered results cited from the \href{https://arxiv.org/abs/2202.02570v2}{author manuscript, arXiv:2202.02570v2} (2022).
+\bibitem{SS} J. Sedlar and R. \v Skrekovski.
+Unique-maximum colourings of planar graphs with respect to neighbourhoods.
+\href{https://arxiv.org/abs/2611.23478v1}{arXiv:2611.23478v1} (2026),
+Lemmas 4 and 5.
+\end{thebibliography}
+\end{document}

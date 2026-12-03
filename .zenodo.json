@@ -1,0 +1,21 @@
+{
+  "title": "Sharp neighborhood coloring bounds for outerplanar graphs",
+  "version": "1.0.0",
+  "publication_date": "2026-12-04",
+  "upload_type": "publication",
+  "publication_type": "article",
+  "creators": [
+    {
+      "name": "Takimoto, Tatsuhiko"
+    }
+  ],
+  "license": "cc-by-4.0",
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/tkmt-lab/outerplanar-neighborhood-coloring",
+      "relation": "isSupplementedBy",
+      "scheme": "url"
+    }
+  ],
+  "description": "<p>A coloring is conflict-free (CF) on a neighborhood if some color occurs exactly once in it, and unique-maximum (UM) if its largest color occurs exactly once. Every vertex receives a color, and adjacent vertices may share one. For outerplanar graphs without isolated vertices, three is the least number of colors sufficient for conflict-free coloring of open neighborhoods (e), and four is the least number sufficient for unique-maximum coloring of open neighborhoods (f). The four-color bound extends to every graph of treewidth at most two without isolated vertices. For closed neighborhoods, three is the least number of colors sufficient for unique-maximum coloring of every outerplanar graph, including graphs with isolated vertices (g); this upper bound follows from the proof of Sedlar and Škrekovski's Lemma 4 together with Lemma 5, and the paper gives another proof. All lower bounds are previously known, from Fabrici, Lužar, Rindošová and Soták (FLRS). Two certificate designs and three implementations support the upper bounds. Lean 4.35.0 uses native_decide for the fixed four-color table for (f) and small examples; the coverage of arbitrary graphs by the constructions and the induction that replaces pieces by representatives are proved on paper, and Python checks the other two tables. On 29 November 2026 the OpenAlex list of works citing FLRS contained 63 works. We screened 54 full texts, seven abstracts and two bibliographic records or excerpts, and consulted the FLRS author manuscript v2; the journal text remained unread. Within this search we found no earlier general upper bounds for (e), (f) or the treewidth extension. Conjecture 9.1(c) and the values for planar graphs in general remain outside the scope of the paper. We make no claim of priority.</p><p>Tatsuhiko Takimoto takes responsibility for the text and its mathematical claims. AI tools, including OpenAI Codex, assisted with manuscript preparation and numerical checks.</p><p>Licenses: the article text and data are under CC BY 4.0; code is under Apache-2.0 (see LICENSE).</p>"
+}

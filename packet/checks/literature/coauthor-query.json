@@ -1,0 +1,162 @@
+{
+  "url": "https://export.arxiv.org/api/query?search_query=au%3ASedlar+AND+au%3ASkrekovski&sortBy=submittedDate&sortOrder=descending&max_results=35",
+  "utc": "2026-11-28T12:40:56+00:00",
+  "http": 200,
+  "results": [
+    {
+      "id": "http://arxiv.org/abs/2611.24297v1",
+      "title": "Two results on rich-neighbour $5$-colouring of subcubic graphs",
+      "published": "2026-11-18T12:08:36Z"
+    },
+    {
+      "id": "http://arxiv.org/abs/2611.23478v1",
+      "title": "Unique-maximum colourings of planar graphs with respect to neighbourhoods",
+      "published": "2026-11-17T20:31:40Z"
+    },
+    {
+      "id": "http://arxiv.org/abs/2611.26650v1",
+      "title": "The Manhattan cospectrality of the cocktail party graph",
+      "published": "2026-11-16T16:40:38Z"
+    },
+    {
+      "id": "http://arxiv.org/abs/2610.39966v1",
+      "title": "On the maximum interval index of a graph",
+      "published": "2026-10-29T13:02:18Z"
+    },
+    {
+      "id": "http://arxiv.org/abs/2610.22559v2",
+      "title": "Four colours are needed for closed-neighbourhood conflict-free colouring of planar graphs",
+      "published": "2026-10-15T18:59:49Z"
+    },
+    {
+      "id": "http://arxiv.org/abs/2610.18636v2",
+      "title": "Disproving two conjectures on the cospectrality of complete tripartite graphs",
+      "published": "2026-10-13T16:09:16Z"
+    },
+    {
+      "id": "http://arxiv.org/abs/2610.16446v1",
+      "title": "The rich-neighbor chromatic index is linear in the maximum degree",
+      "published": "2026-10-12T09:13:10Z"
+    },
+    {
+      "id": "http://arxiv.org/abs/2609.29632v2",
+      "title": "Resolutions of two conjectures on the spectral diameter",
+      "published": "2026-08-28T19:18:17Z"
+    },
+    {
+      "id": "http://arxiv.org/abs/2608.19024v2",
+      "title": "On the odd independence number of the Queen graph",
+      "published": "2026-08-19T15:20:05Z"
+    },
+    {
+      "id": "http://arxiv.org/abs/2608.17851v2",
+      "title": "Counterexamples to two conjectures on (1, 2)-domination in cubic graphs",
+      "published": "2026-08-18T14:45:45Z"
+    },
+    {
+      "id": "http://arxiv.org/abs/2608.07402v1",
+      "title": "A complete characterization of maximally σ-irregular trees with prescribed maximum degree",
+      "published": "2026-08-07T16:48:00Z"
+    },
+    {
+      "id": "http://arxiv.org/abs/2604.04907v2",
+      "title": "Counting geodesic paths in graphs",
+      "published": "2026-04-06T17:52:35Z"
+    },
+    {
+      "id": "http://arxiv.org/abs/2503.02683v1",
+      "title": "The subpath number of cactus graphs",
+      "published": "2025-03-04T14:55:49Z"
+    },
+    {
+      "id": "http://arxiv.org/abs/2503.00558v1",
+      "title": "Invitation to the subpath number",
+      "published": "2025-03-01T16:52:53Z"
+    },
+    {
+      "id": "http://arxiv.org/abs/2410.03656v1",
+      "title": "Fault tolerance of metric basis can be expensive",
+      "published": "2024-10-04T17:58:16Z"
+    },
+    {
+      "id": "http://arxiv.org/abs/2404.02853v1",
+      "title": "Domination number of modular product graphs",
+      "published": "2024-04-03T16:33:48Z"
+    },
+    {
+      "id": "http://arxiv.org/abs/2402.06008v1",
+      "title": "Proper Z4 x Z2-colorings: structural characterization with application to some snarks",
+      "published": "2024-02-08T19:10:14Z"
+    },
+    {
+      "id": "http://arxiv.org/abs/2312.08739v2",
+      "title": "Normal 5-edge coloring of some more snarks superpositioned by the Petersen graph",
+      "published": "2023-12-14T08:32:15Z"
+    },
+    {
+      "id": "http://arxiv.org/abs/2309.00922v1",
+      "title": "Resolving vertices of graphs with differences",
+      "published": "2023-09-02T12:05:58Z"
+    },
+    {
+      "id": "http://arxiv.org/abs/2306.13340v2",
+      "title": "Normal 5-edge-coloring of some snarks superpositioned by Flower snarks",
+      "published": "2023-06-23T07:40:37Z"
+    },
+    {
+      "id": "http://arxiv.org/abs/2305.05981v1",
+      "title": "Normal 5-edge-coloring of some snarks superpositioned by the Petersen graph",
+      "published": "2023-05-10T08:48:13Z"
+    },
+    {
+      "id": "http://arxiv.org/abs/2207.03941v2",
+      "title": "Local Irregularity Conjecture vs. cacti",
+      "published": "2022-07-08T14:51:24Z"
+    },
+    {
+      "id": "http://arxiv.org/abs/2207.03143v1",
+      "title": "A note on the locally irregular edge colorings of cacti",
+      "published": "2022-07-07T08:06:06Z"
+    },
+    {
+      "id": "http://arxiv.org/abs/2203.07335v1",
+      "title": "Remarks on the vertex and the edge metric dimension of 2-connected graphs",
+      "published": "2022-03-14T17:38:25Z"
+    },
+    {
+      "id": "http://arxiv.org/abs/2111.08111v1",
+      "title": "Remarks on the Local Irregularity Conjecture",
+      "published": "2021-11-15T22:26:43Z"
+    },
+    {
+      "id": "http://arxiv.org/abs/2108.09573v1",
+      "title": "Metric dimensions vs. cyclomatic number of graphs with minimum degree at least two",
+      "published": "2021-08-21T20:01:56Z"
+    },
+    {
+      "id": "http://arxiv.org/abs/2107.01397v1",
+      "title": "Vertex and edge metric dimensions of cacti",
+      "published": "2021-07-03T10:18:18Z"
+    },
+    {
+      "id": "http://arxiv.org/abs/2104.00577v1",
+      "title": "Vertex and edge metric dimensions of unicyclic graphs",
+      "published": "2021-04-01T16:00:16Z"
+    },
+    {
+      "id": "http://arxiv.org/abs/2012.08590v1",
+      "title": "Extremal mixed metric dimension with respect to the cyclomatic number",
+      "published": "2020-12-15T20:02:04Z"
+    },
+    {
+      "id": "http://arxiv.org/abs/2010.10487v1",
+      "title": "Mixed metric dimension of graphs with edge disjoint cycles",
+      "published": "2020-10-20T17:44:26Z"
+    },
+    {
+      "id": "http://arxiv.org/abs/2010.10326v1",
+      "title": "Bounds on metric dimensions of graphs with edge disjoint cycles",
+      "published": "2020-10-20T14:50:20Z"
+    }
+  ]
+}

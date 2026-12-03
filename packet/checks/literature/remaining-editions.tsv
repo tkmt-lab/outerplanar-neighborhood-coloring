@@ -1,0 +1,11 @@
+id	version	url	evidence	body
+W4300861154	DAM 324 (2023), 80–92 掲載版	https://doi.org/10.1016/j.dam.2022.09.011	書誌・掲載抄録まで（抄録全体は固定入力の閲覧記録、今回の出版社抄録は検索抜粋）。今回追加の二次資料は掲載論文の書評・大学年報	no
+W4387092093	Discrete Mathematics 347(1), 113706 (2024)	https://www.sciencedirect.com/science/article/pii/S0012365X23003928	対象は掲載書誌・定理1.5の検索表示断片。Pradhan ほかの別論文 pp.1–4 で2主張と証明の異議を確認。	no
+W4412433135	Discrete Mathematics 349(1), 114683 (2026)	https://www.sciencedirect.com/science/article/pii/S0012365X25002912	対象は書誌と検索表示の定義断片。後続著者稿で13の例と予想を区別。	no
+W7128682186	CALDAM 2026, LNCS 16445, ch.28, pp.378–391	https://link.springer.com/chapter/10.1007/978-3-032-17156-6_28	掲載抄録・文献表・価格。会議採択表と目次は別資料。	no
+W4394789225	Discrete Applied Mathematics 352 (2024), 88–104	https://colab.ws/articles/10.1016/j.dam.2024.03.021	書誌→同一DOIの抄録・Crossref参考文献まで	未取得
+W4408098498	Discrete Applied Mathematics 369 (2025), 1–13	https://colab.ws/articles/10.1016/j.dam.2025.02.041	書誌→同一DOIの抄録・著者目録まで	未取得
+W7106539697	Procedia Computer Science 273 (2025), 357–364（LAGOS会議版）	https://api.openalex.org/works/W7106539697	抄録を再取得。LAGOS採択表・後続別稿と照合	未取得
+W4408507687	AMC 499 (2025), article 129405 掲載版	https://ideas.repec.org/a/eee/apmaco/v499y2025ics0096300325001328.html	RePEc収録の著者抄録全文。出版社本文未取得	無
+W7124871427	SSRN 6102557 (2026), posted-content / preprint	https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6102557	前回SSRN抄録。今回Crossref書誌・OpenAlex所在、SSRN応答403	無
+W7163754936	IWOCA 2026, Springer 章35 掲載版	https://link.springer.com/chapter/10.1007/978-3-032-27732-9_35	出版社掲載抄録・会議講演抄録。章本文未取得	無
